@@ -1,0 +1,17 @@
+{
+  "auto_params": [
+    3.0,
+    0.3,
+    0.005
+  ],
+  "pair_params": [
+    2.0,
+    0.0,
+    0.005
+  ],
+  "hinglish_penalty": 1.5,
+  "min_tokens": 1,
+  "min_minority": 0.1,
+  "min_confidence": 0.84,
+  "pair_top_n": 12
+}

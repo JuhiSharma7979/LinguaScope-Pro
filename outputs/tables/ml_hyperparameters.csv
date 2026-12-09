@@ -1,0 +1,10 @@
+Hyper-parameter,Value,Validation accuracy,Model size (MB),Train time (s)
+SVM regularisation C,0.1,0.9496666666666667,50.9,91
+SVM regularisation C,0.5,0.9546666666666667,50.9,82
+SVM regularisation C,2,0.9558333333333333,50.5,71
+Longest character n-gram,3,0.9526666666666667,36.1,46
+Longest character n-gram,4,0.9541666666666667,49.5,58
+Longest character n-gram,5,0.9546666666666667,50.9,70
+Weights kept per language,5000,0.9513333333333334,4.2,65
+Weights kept per language,20000,0.9538333333333333,17.0,64
+Weights kept per language,60000,0.9546666666666667,50.9,63

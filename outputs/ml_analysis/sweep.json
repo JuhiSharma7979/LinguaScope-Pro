@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "parameter": "C",
+      "value": 0.1,
+      "val_accuracy": 0.9496666666666667,
+      "model_size_mb": 50.88,
+      "train_seconds": 91.3272213935852
+    },
+    {
+      "parameter": "C",
+      "value": 0.5,
+      "val_accuracy": 0.9546666666666667,
+      "model_size_mb": 50.88,
+      "train_seconds": 81.73066449165344
+    },
+    {
+      "parameter": "C",
+      "value": 2.0,
+      "val_accuracy": 0.9558333333333333,
+      "model_size_mb": 50.484928,
+      "train_seconds": 71.41929912567139
+    },
+    {
+      "parameter": "ngram_max",
+      "value": 3,
+      "val_accuracy": 0.9526666666666667,
+      "model_size_mb": 36.146072,
+      "train_seconds": 46.01414752006531
+    },
+    {
+      "parameter": "ngram_max",
+      "value": 4,
+      "val_accuracy": 0.9541666666666667,
+      "model_size_mb": 49.490984,
+      "train_seconds": 58.46150779724121
+    },
+    {
+      "parameter": "ngram_max",
+      "value": 5,
+      "val_accuracy": 0.9546666666666667,
+      "model_size_mb": 50.88,
+      "train_seconds": 70.4445915222168
+    },
+    {
+      "parameter": "keep_per_class",
+      "value": 5000,
+      "val_accuracy": 0.9513333333333334,
+      "model_size_mb": 4.24,
+      "train_seconds": 65.0512170791626
+    },
+    {
+      "parameter": "keep_per_class",
+      "value": 20000,
+      "val_accuracy": 0.9538333333333333,
+      "model_size_mb": 16.96,
+      "train_seconds": 63.76212525367737
+    },
+    {
+      "parameter": "keep_per_class",
+      "value": 60000,
+      "val_accuracy": 0.9546666666666667,
+      "model_size_mb": 50.88,
+      "train_seconds": 63.23266291618347
+    }
+  ],
+  "train_sentences": 25000,
+  "val_sentences": 6000
+}

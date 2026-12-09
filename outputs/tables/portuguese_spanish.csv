@@ -1,0 +1,7 @@
+True language,Test sentences,Wrongly predicted as,Errors,Error rate
+Portuguese,300,Spanish,0,0.0
+Spanish,300,Portuguese,0,0.0
+Galician,106,Portuguese,3,0.02830188679245283
+Galician,106,Spanish,4,0.03773584905660377
+Catalan,106,Spanish,2,0.018867924528301886
+Asturian,19,Spanish,4,0.21052631578947367

@@ -1,0 +1,27 @@
+Language,Family,Test sentences,Precision,Recall,F1
+Amharic,Afro-Asiatic (Semitic),17,1.0,1.0,1.0
+Bengali,Indo-European (Indo-Aryan),102,1.0,1.0,1.0
+Cornish,Indo-European (Celtic),100,1.0,1.0,1.0
+Kashubian,Indo-European (Slavic),25,1.0,1.0,1.0
+Welsh,Indo-European (Celtic),65,1.0,1.0,1.0
+Greek,Indo-European (Hellenic),300,1.0,1.0,1.0
+Chamorro,Austronesian,14,1.0,1.0,1.0
+Khmer,Austroasiatic,72,1.0,1.0,1.0
+Korean,Koreanic,106,1.0,1.0,1.0
+Armenian,Indo-European (Armenian),74,1.0,1.0,1.0
+Tamil,Dravidian,33,1.0,1.0,1.0
+Lithuanian,Indo-European (Baltic),100,1.0,1.0,1.0
+Marathi,Indo-European (Indo-Aryan),101,1.0,1.0,1.0
+Malayalam,Dravidian,69,1.0,1.0,1.0
+Urdu,Indo-European (Indo-Aryan),100,1.0,1.0,1.0
+Vietnamese,Austroasiatic,105,1.0,1.0,1.0
+Thai,Kra-Dai,55,1.0,1.0,1.0
+Telugu,Dravidian,23,1.0,1.0,1.0
+Georgian,Kartvelian,74,1.0,1.0,1.0
+Chinese (Mandarin/Wu/Cantonese),Sino-Tibetan,300,0.9966777408637874,1.0,0.9983361064891847
+Arabic (Standard/Egyptian/Algerian),Afro-Asiatic (Semitic),239,0.9958333333333333,1.0,0.9979123173277662
+Hebrew,Afro-Asiatic (Semitic),110,0.990990990990991,1.0,0.995475113122172
+Japanese,Japonic,108,1.0,0.9907407407407407,0.9953488372093023
+Hungarian,Uralic,106,1.0,0.9905660377358491,0.995260663507109
+Basque,Language isolate,106,1.0,0.9905660377358491,0.995260663507109
+Romanian,Indo-European (Romance),100,0.9900990099009901,1.0,0.9950248756218906

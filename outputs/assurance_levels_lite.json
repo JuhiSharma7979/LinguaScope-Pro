@@ -1,0 +1,23 @@
+{
+  "standard": {
+    "target_accuracy": 0.99,
+    "threshold": 0.87,
+    "test_coverage": 0.9443603029095257,
+    "test_accuracy_when_answered": 0.9914746349286739,
+    "test_answered": 11847
+  },
+  "high": {
+    "target_accuracy": 0.995,
+    "threshold": 0.96,
+    "test_coverage": 0.9123953766440813,
+    "test_accuracy_when_answered": 0.9944085269963306,
+    "test_answered": 11446
+  },
+  "very_high": {
+    "target_accuracy": 0.999,
+    "threshold": 1.0,
+    "test_coverage": 0.19609406137903548,
+    "test_accuracy_when_answered": 0.9995934959349594,
+    "test_answered": 2460
+  }
+}

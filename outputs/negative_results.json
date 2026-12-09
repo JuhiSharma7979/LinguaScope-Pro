@@ -1,0 +1,77 @@
+{
+  "short_fragment_training": {
+    "idea": "add random 1-3 word fragments of training sentences (15%) as extra training examples",
+    "accuracy_1_10_chars": {
+      "before": 0.9324,
+      "after": 0.9324
+    },
+    "accuracy_11_20": {
+      "before": 0.951,
+      "after": 0.9465
+    },
+    "accuracy_21_50": {
+      "before": 0.9754,
+      "after": 0.9698
+    },
+    "overall": {
+      "before": 0.976,
+      "after": 0.9721
+    },
+    "decision": "not adopted: no gain on short texts, lower accuracy elsewhere"
+  },
+  "synthetic_hinglish_training": {
+    "idea": "add machine-generated Hinglish-TOP queries to the Hinglish tagger training (evaluation on human-written data only)",
+    "validation_balanced_accuracy": {
+      "human_only": 0.9617,
+      "plus_10000": 0.9639,
+      "plus_40000": 0.9675
+    },
+    "validation_hinglish_recall": {
+      "human_only": 0.925,
+      "plus_10000": 0.935,
+      "plus_40000": 0.932
+    },
+    "author_written_80": {
+      "human_only": 0.85,
+      "plus_10000": 0.85,
+      "plus_40000": 0.838
+    },
+    "decision": "not adopted: gain below the pre-set one-point rule and lower accuracy on the author-written messages"
+  },
+  "svm_fasttext_ensemble": {
+    "idea": "average SVM and FastText class probabilities; weight chosen on validation data",
+    "validation_accuracy": {
+      "svm": 0.9751,
+      "ensemble": 0.9752
+    },
+    "test_accuracy_reported_only": {
+      "svm": 0.976,
+      "ensemble": 0.9761
+    },
+    "decision": "not adopted: gain of 0.01 points, far below the 0.3-point rule"
+  },
+  "hinglish_sentence_classifier": {
+    "idea": "gradient-boosted sentence classifier over the Hinglish tagger's word evidence, trained on validation data (5-fold CV), evaluated on the Hinglish-TOP test sample",
+    "flagged_as_code_mixed": {
+      "before": 0.9193333333333333,
+      "after": 0.9673
+    },
+    "romanised_hindi_kept": {
+      "before": 0.9433333333333334,
+      "after": 0.84
+    },
+    "author_written_80": {
+      "before": 0.85,
+      "after": 0.825
+    },
+    "decision": "not adopted: fixes one measure but breaks another, no net gain"
+  },
+  "mix_detector_both_pairs": {
+    "idea": "train the code-mix sentence detector on Turkish-German and Frisian-Dutch (5-fold CV for Frisian-Dutch)",
+    "pooled_f1": {
+      "before": 0.8196,
+      "after": 0.8275
+    },
+    "decision": "not adopted: gain of 0.8 points, below the one-point rule"
+  }
+}

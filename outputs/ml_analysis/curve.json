@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "train_sentences": 2000,
+      "accuracy": 0.8141889198884018,
+      "macro_f1": 0.7187869286348538,
+      "train_seconds": 22.878737211227417
+    },
+    {
+      "train_sentences": 5000,
+      "accuracy": 0.8874451972897569,
+      "macro_f1": 0.8307784252966647,
+      "train_seconds": 27.347262144088745
+    },
+    {
+      "train_sentences": 10000,
+      "accuracy": 0.9226783579115185,
+      "macro_f1": 0.8809564336271051,
+      "train_seconds": 38.459503412246704
+    },
+    {
+      "train_sentences": 25000,
+      "accuracy": 0.9524910322837784,
+      "macro_f1": 0.9311748127461514,
+      "train_seconds": 71.49288535118103
+    },
+    {
+      "train_sentences": 50000,
+      "accuracy": 0.9652451175767238,
+      "macro_f1": 0.952520373655575,
+      "train_seconds": 139.05003094673157
+    },
+    {
+      "train_sentences": 100301,
+      "accuracy": 0.9762455161418891,
+      "macro_f1": 0.9679408654131414,
+      "train_seconds": 279.52999472618103
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Source,Domain,Sentences,Languages,Avg. characters
+Bible,religious,2453,6,71.6
+Europarl,parliament,20722,11,139.8
+IIT-BHU / UD Hindi,news_literature,11527,4,78.4
+Project seed,daily_life,146,8,40.9
+Tatoeba,daily_life,87350,103,30.6
+UDHR,legal_formal,3193,55,136.9

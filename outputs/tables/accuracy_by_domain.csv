@@ -1,0 +1,6 @@
+Domain,Sentences,Accuracy
+"Daily life (Tatoeba, seed)",8796,0.9704411095952705
+Legal text (UDHR),321,0.9906542056074766
+news_literature,1136,0.9744718309859155
+Parliament speech (Europarl),2065,0.998547215496368
+Religious text (Bible),227,0.973568281938326

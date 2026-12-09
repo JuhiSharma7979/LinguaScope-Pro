@@ -1,0 +1,3 @@
+Real corpus,Words tagged,Word-level accuracy (pair known),Word-level accuracy (fully automatic)
+Turkish-German (speech),12455,0.9572862304295464,0.8089120835006022
+Frisian-Dutch (speech),3719,0.7058349018553375,0.6119924710943803

@@ -1,0 +1,10 @@
+Dataset property,LinguaScope Pro (new),Original prototype
+Monolingual sentences,"125,391",208
+Languages / labels,106,8
+Language families,28,3
+Writing systems (scripts),21,5
+Text sources / domains,6 / 5,1 / 1
+Median sentences per language,"1,000",26
+Aligned translation pairs,"88,792",0
+REAL code-switched sentences,"2,680",0
+Train / validation / test,"100,301 / 12,545 / 12,545",166 / - / 42

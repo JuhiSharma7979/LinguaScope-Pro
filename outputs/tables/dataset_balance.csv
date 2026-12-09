@@ -1,0 +1,9 @@
+Class balance,Value
+Languages,106
+Sentences per language: minimum,100
+Sentences per language: median,1000
+Sentences per language: maximum (cap),3000
+"Languages with 1,000 or more sentences",61
+Languages with 500 or more sentences,83
+Languages with fewer than 200 sentences,7
+Largest : smallest class ratio,30 : 1

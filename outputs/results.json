@@ -1,0 +1,819 @@
+{
+  "dataset": {
+    "sentences": 125391,
+    "labels": 106,
+    "families": 28,
+    "scripts": 21,
+    "pairs": 88792,
+    "codeswitch": 2680,
+    "codeswitch_mixed": 2265,
+    "train": 100301,
+    "val": 12545,
+    "test": 12545,
+    "median_per_language": 1000,
+    "balance": {
+      "min": 100,
+      "median": 1000,
+      "max": 3000,
+      "ge_1000": 61,
+      "ge_500": 83,
+      "lt_200": 7,
+      "ratio": 30.0
+    },
+    "hinglish_real": 10896
+  },
+  "lid": {
+    "n_test": 12545,
+    "n_languages": 106,
+    "accuracy": 0.9760063770426465,
+    "macro_precision": 0.9778460244836552,
+    "macro_recall": 0.9600470739905849,
+    "macro_f1": 0.9677290311259156,
+    "weighted_precision": 0.9766101202478412,
+    "weighted_recall": 0.9760063770426465,
+    "weighted_f1": 0.97594247907971,
+    "top3_accuracy": 0.9962534874451973,
+    "mcc": 0.9756537084088224,
+    "kappa": 0.9756475779080065,
+    "log_loss": 0.09419746868396699,
+    "ece": 0.0065866267398421285,
+    "temperature": 7.0,
+    "speed_sent_per_sec": 5961.311939585594,
+    "languages_f1_ge_94": 84,
+    "languages_f1_ge_90": 100,
+    "min_language_f1": 0.8,
+    "by_length": [
+      {
+        "Text length": "1-10 chars",
+        "Sentences": 340,
+        "Accuracy": 0.9323529411764706
+      },
+      {
+        "Text length": "11-20 chars",
+        "Sentences": 2226,
+        "Accuracy": 0.9510332434860737
+      },
+      {
+        "Text length": "21-50 chars",
+        "Sentences": 6068,
+        "Accuracy": 0.9754449571522742
+      },
+      {
+        "Text length": "51-100 chars",
+        "Sentences": 1974,
+        "Accuracy": 0.9913880445795339
+      },
+      {
+        "Text length": ">100 chars",
+        "Sentences": 1937,
+        "Accuracy": 0.9984512132163139
+      }
+    ],
+    "by_domain": [
+      {
+        "Domain": "Daily life (Tatoeba, seed)",
+        "Sentences": 8796,
+        "Accuracy": 0.9704411095952705
+      },
+      {
+        "Domain": "Legal text (UDHR)",
+        "Sentences": 321,
+        "Accuracy": 0.9906542056074766
+      },
+      {
+        "Domain": "news_literature",
+        "Sentences": 1136,
+        "Accuracy": 0.9744718309859155
+      },
+      {
+        "Domain": "Parliament speech (Europarl)",
+        "Sentences": 2065,
+        "Accuracy": 0.998547215496368
+      },
+      {
+        "Domain": "Religious text (Bible)",
+        "Sentences": 227,
+        "Accuracy": 0.973568281938326
+      }
+    ],
+    "noisy_accuracy": 0.9727381426863292,
+    "total_errors": 301,
+    "por_to_spa": {
+      "True language": "Portuguese",
+      "Test sentences": 300,
+      "Wrongly predicted as": "Spanish",
+      "Errors": 0,
+      "Error rate": 0.0
+    },
+    "spa_to_por": {
+      "True language": "Spanish",
+      "Test sentences": 300,
+      "Wrongly predicted as": "Portuguese",
+      "Errors": 0,
+      "Error rate": 0.0
+    },
+    "regional": [
+      {
+        "Language": "Hindi",
+        "Test sentences": 300,
+        "Precision": 0.9771241830065359,
+        "Recall": 0.9966666666666667,
+        "F1": 0.9867986798679867
+      },
+      {
+        "Language": "Bhojpuri",
+        "Test sentences": 300,
+        "Precision": 0.9634551495016611,
+        "Recall": 0.9666666666666667,
+        "F1": 0.9650582362728786
+      },
+      {
+        "Language": "Magahi",
+        "Test sentences": 300,
+        "Precision": 0.9665551839464883,
+        "Recall": 0.9633333333333334,
+        "F1": 0.9649415692821369
+      },
+      {
+        "Language": "Maithili",
+        "Test sentences": 300,
+        "Precision": 0.9898648648648649,
+        "Recall": 0.9766666666666667,
+        "F1": 0.9832214765100671
+      }
+    ],
+    "confidence_tradeoff": [
+      {
+        "Confidence threshold": ">= 0%",
+        "Texts answered": 1.0,
+        "Accuracy of answered": 0.9760063770426465
+      },
+      {
+        "Confidence threshold": ">= 50%",
+        "Texts answered": 0.9897170187325628,
+        "Accuracy of answered": 0.9817976804123711
+      },
+      {
+        "Confidence threshold": ">= 70%",
+        "Texts answered": 0.9710641689916302,
+        "Accuracy of answered": 0.9873583976358562
+      },
+      {
+        "Confidence threshold": ">= 90%",
+        "Texts answered": 0.9431646074133121,
+        "Accuracy of answered": 0.992816091954023
+      }
+    ]
+  },
+  "baselines": [
+    {
+      "Detector": "langdetect",
+      "Languages it supports (of ours)": 49,
+      "Test sentences compared": 1835,
+      "Its accuracy": 0.9160762942779291,
+      "LinguaScope Pro on same sentences": 0.9787465940054496,
+      "Seconds for run": 9.935739517211914
+    },
+    {
+      "Detector": "langid",
+      "Languages it supports (of ours)": 70,
+      "Test sentences compared": 2245,
+      "Its accuracy": 0.8748329621380846,
+      "LinguaScope Pro on same sentences": 0.9795100222717149,
+      "Seconds for run": 5.080353260040283
+    },
+    {
+      "Detector": "lingua",
+      "Languages it supports (of ours)": 60,
+      "Test sentences compared": 2088,
+      "Its accuracy": 0.9181034482758621,
+      "LinguaScope Pro on same sentences": 0.9798850574712644,
+      "Seconds for run": 4.195521831512451
+    },
+    {
+      "Detector": "LinguaScope Pro (all languages)",
+      "Languages it supports (of ours)": 106,
+      "Test sentences compared": 3000,
+      "Its accuracy": 0.9763333333333334,
+      "LinguaScope Pro on same sentences": 0.9763333333333334,
+      "Seconds for run": NaN
+    }
+  ],
+  "selective": {
+    "tau": 0.84,
+    "target": 0.99,
+    "rows": [
+      {
+        "Text length": "All texts",
+        "Texts": 12545,
+        "Answered (coverage)": 0.9550418493423675,
+        "Accuracy when answered": 0.9913195893498039,
+        "Accuracy answering everything": 0.9760063770426465
+      },
+      {
+        "Text length": "1-10 chars",
+        "Texts": 340,
+        "Answered (coverage)": 0.861764705882353,
+        "Accuracy when answered": 0.9897610921501706,
+        "Accuracy answering everything": 0.9323529411764706
+      },
+      {
+        "Text length": "11-20 chars",
+        "Texts": 2226,
+        "Answered (coverage)": 0.9115004492362982,
+        "Accuracy when answered": 0.9793001478560868,
+        "Accuracy answering everything": 0.9510332434860737
+      },
+      {
+        "Text length": "21-50 chars",
+        "Texts": 6068,
+        "Answered (coverage)": 0.9527027027027027,
+        "Accuracy when answered": 0.9913509773395607,
+        "Accuracy answering everything": 0.9754449571522742
+      },
+      {
+        "Text length": "51-100 chars",
+        "Texts": 1974,
+        "Answered (coverage)": 0.9848024316109423,
+        "Accuracy when answered": 0.9963991769547325,
+        "Accuracy answering everything": 0.9913880445795339
+      },
+      {
+        "Text length": ">100 chars",
+        "Texts": 1937,
+        "Answered (coverage)": 0.9984512132163139,
+        "Accuracy when answered": 0.9989658738366081,
+        "Accuracy answering everything": 0.9984512132163139
+      }
+    ],
+    "coverage": 0.9550418493423675,
+    "accuracy_when_answered": 0.9913195893498039
+  },
+  "codemix": {
+    "auto_params": [
+      3.0,
+      0.3,
+      0.005
+    ],
+    "pair_params": [
+      2.0,
+      0.0,
+      0.005
+    ],
+    "tuning_val_accuracy_auto": 0.8030241111565182,
+    "tuning_val_accuracy_pair": 0.9448304045770332,
+    "word_level": [
+      {
+        "Real corpus": "Turkish-German (speech)",
+        "Words tagged": 12455,
+        "Word-level accuracy (pair known)": 0.9572862304295464,
+        "Word-level accuracy (fully automatic)": 0.8089120835006022
+      },
+      {
+        "Real corpus": "Frisian-Dutch (speech)",
+        "Words tagged": 3719,
+        "Word-level accuracy (pair known)": 0.7058349018553375,
+        "Word-level accuracy (fully automatic)": 0.6119924710943803
+      }
+    ],
+    "min_tokens": 1,
+    "min_minority": 0.1,
+    "sentence_level": [
+      {
+        "Negative examples": "vs. monolingual sentences (Tatoeba tur/deu/nld/fry)",
+        "Mixed": 977,
+        "Not mixed": 600,
+        "Precision": 0.9629629629629629,
+        "Recall": 0.5056294779938587,
+        "F1": 0.6630872483221476,
+        "Accuracy": 0.6816740646797718
+      },
+      {
+        "Negative examples": "vs. monolingual-labelled sentences from the same corpora",
+        "Mixed": 977,
+        "Not mixed": 228,
+        "Precision": 0.8681898066783831,
+        "Recall": 0.5056294779938587,
+        "F1": 0.6390685640362224,
+        "Accuracy": 0.5369294605809128
+      },
+      {
+        "Negative examples": "both sets combined",
+        "Mixed": 977,
+        "Not mixed": 828,
+        "Precision": 0.8401360544217688,
+        "Recall": 0.5056294779938587,
+        "F1": 0.6313099041533546,
+        "Accuracy": 0.6803324099722992
+      }
+    ],
+    "by_mix_level": [
+      {
+        "How mixed is the sentence": "10-25% foreign words",
+        "Sentences": 456,
+        "Detected as mixed": 0.40131578947368424
+      },
+      {
+        "How mixed is the sentence": "25-40% foreign words",
+        "Sentences": 335,
+        "Detected as mixed": 0.5194029850746269
+      },
+      {
+        "How mixed is the sentence": "40-50% foreign words",
+        "Sentences": 185,
+        "Detected as mixed": 0.7405405405405405
+      }
+    ],
+    "hinglish_min_tokens": 1,
+    "hinglish_real": {
+      "n_test": 3000,
+      "penalty": 1.5,
+      "binary_accuracy": 0.9916666666666667,
+      "strict_recall": 0.9193333333333333,
+      "english_correct": 0.996,
+      "any_hindi_recall": 0.9873333333333333,
+      "romanised_hindi_correct": 0.9433333333333334,
+      "plain_lid_top": [
+        {
+          "Language chosen by plain language ID": "English",
+          "Share of the Hinglish queries": 0.37066666666666664
+        },
+        {
+          "Language chosen by plain language ID": "Malay / Indonesian",
+          "Share of the Hinglish queries": 0.094
+        },
+        {
+          "Language chosen by plain language ID": "Kurdish",
+          "Share of the Hinglish queries": 0.078
+        },
+        {
+          "Language chosen by plain language ID": "Albanian",
+          "Share of the Hinglish queries": 0.03933333333333333
+        },
+        {
+          "Language chosen by plain language ID": "Cebuano",
+          "Share of the Hinglish queries": 0.03133333333333333
+        },
+        {
+          "Language chosen by plain language ID": "Slovenian",
+          "Share of the Hinglish queries": 0.026
+        },
+        {
+          "Language chosen by plain language ID": "all others",
+          "Share of the Hinglish queries": 0.3606666666666667
+        }
+      ],
+      "rows": [
+        {
+          "Message type": "Real Hinglish queries (human-written)",
+          "Messages": 1500,
+          "Called Hinglish (code-mixed)": 0.9193333333333333,
+          "Called romanised Hindi": 0.068,
+          "Called English": 0.012666666666666666
+        },
+        {
+          "Message type": "Their English originals",
+          "Messages": 1500,
+          "Called Hinglish (code-mixed)": 0.004,
+          "Called romanised Hindi": 0.0,
+          "Called English": 0.996
+        },
+        {
+          "Message type": "Romanised Hindi (Hindi test sentences, auto-transliterated)",
+          "Messages": 300,
+          "Called Hinglish (code-mixed)": 0.056666666666666664,
+          "Called romanised Hindi": 0.9433333333333334,
+          "Called English": 0.0
+        }
+      ]
+    },
+    "hinglish_penalty": 1.5,
+    "hinglish": [
+      {
+        "Message type": "Hinglish (Hindi + English mixed)",
+        "Messages": 40,
+        "Correct": 38,
+        "Accuracy": 0.95
+      },
+      {
+        "Message type": "Romanised Hindi only",
+        "Messages": 20,
+        "Correct": 10,
+        "Accuracy": 0.5
+      },
+      {
+        "Message type": "English only",
+        "Messages": 20,
+        "Correct": 20,
+        "Accuracy": 1.0
+      },
+      {
+        "Message type": "Overall (80 daily messages)",
+        "Messages": 80,
+        "Correct": 68,
+        "Accuracy": 0.85
+      }
+    ],
+    "hinglish_overall": 0.85,
+    "supervised": {
+      "sentence_level": [
+        {
+          "Negative examples": "vs. monolingual sentences (Tatoeba tur/deu/nld/fry)",
+          "Mixed": 977,
+          "Not mixed": 600,
+          "Precision": 0.9155701754385965,
+          "Recall": 0.8546571136131014,
+          "F1": 0.8840656431974591,
+          "Accuracy": 0.8611287254280279
+        },
+        {
+          "Negative examples": "vs. monolingual-labelled sentences from the same corpora",
+          "Mixed": 977,
+          "Not mixed": 228,
+          "Precision": 0.8425832492431887,
+          "Recall": 0.8546571136131014,
+          "F1": 0.8485772357723578,
+          "Accuracy": 0.7526970954356846
+        },
+        {
+          "Negative examples": "both sets combined",
+          "Mixed": 977,
+          "Not mixed": 828,
+          "Precision": 0.7818352059925093,
+          "Recall": 0.8546571136131014,
+          "F1": 0.8166259168704156,
+          "Accuracy": 0.7922437673130194
+        }
+      ],
+      "by_corpus": [
+        {
+          "Corpus": "Turkish-German (trained pair)",
+          "Mixed sentences": 695,
+          "Recall": 0.8359712230215828,
+          "Precision": 0.7137592137592138,
+          "F1": 0.7700463883366467
+        },
+        {
+          "Corpus": "Frisian-Dutch (never seen)",
+          "Mixed sentences": 282,
+          "Recall": 0.900709219858156,
+          "Precision": 0.7673716012084593,
+          "F1": 0.8287112561174551
+        }
+      ],
+      "by_mix_level": [
+        {
+          "How mixed is the sentence": "10-25% foreign words",
+          "Sentences": 456,
+          "Detected as mixed": 0.7763157894736842
+        },
+        {
+          "How mixed is the sentence": "25-40% foreign words",
+          "Sentences": 335,
+          "Detected as mixed": 0.8985074626865671
+        },
+        {
+          "How mixed is the sentence": "40-50% foreign words",
+          "Sentences": 185,
+          "Detected as mixed": 0.9675675675675676
+        }
+      ],
+      "word_adapted": [
+        {
+          "Real corpus": "Turkish-German (speech)",
+          "How measured": "train split -> test split",
+          "Words tagged": 12414,
+          "Accuracy": 0.9879168680521991
+        },
+        {
+          "Real corpus": "Frisian-Dutch (speech)",
+          "How measured": "5-fold cross-validation by sentence",
+          "Words tagged": 3708,
+          "Accuracy": 0.9277238403451996
+        }
+      ],
+      "f1": 0.8166259168704156,
+      "accuracy": 0.7922437673130194,
+      "precision": 0.7818352059925093,
+      "recall": 0.8546571136131014,
+      "word_sagt": 0.9879168680521991,
+      "word_fame_cv": 0.9277238403451996
+    },
+    "auto_pair": {
+      "top_n": 12,
+      "val_accuracy_tuning": 0.9616087751371115,
+      "sagt_test": 0.9644755920734654,
+      "sagt_pair_detected": 0.8062111801242235,
+      "fame_cv": 0.8624595469255664,
+      "fame_pair_detected": 0.7825,
+      "false_trigger_rate": 0.018,
+      "n_false_trigger_sample": 1000,
+      "rule_based_sagt": 0.8089120835006022,
+      "rule_based_fame": 0.6119924710943803
+    }
+  },
+  "translation": {
+    "queries": 10560,
+    "languages": 102,
+    "sweep": [
+      {
+        "Similarity threshold": ">= 0.00",
+        "Coverage (sentences answered)": 1.0,
+        "Exact-match precision": 0.001231060606060606,
+        "chrF of answered": 0.24064253051242276,
+        "Answered": 10560
+      },
+      {
+        "Similarity threshold": ">= 0.50",
+        "Coverage (sentences answered)": 0.2746212121212121,
+        "Exact-match precision": 0.003103448275862069,
+        "chrF of answered": 0.3951481969867869,
+        "Answered": 2900
+      },
+      {
+        "Similarity threshold": ">= 0.60",
+        "Coverage (sentences answered)": 0.15028409090909092,
+        "Exact-match precision": 0.005040957781978576,
+        "chrF of answered": 0.4800966146720208,
+        "Answered": 1587
+      },
+      {
+        "Similarity threshold": ">= 0.70",
+        "Coverage (sentences answered)": 0.08456439393939394,
+        "Exact-match precision": 0.006718924972004479,
+        "chrF of answered": 0.5473202589330926,
+        "Answered": 893
+      },
+      {
+        "Similarity threshold": ">= 0.80",
+        "Coverage (sentences answered)": 0.046875,
+        "Exact-match precision": 0.00808080808080808,
+        "chrF of answered": 0.5993281269113131,
+        "Answered": 495
+      },
+      {
+        "Similarity threshold": ">= 0.90",
+        "Coverage (sentences answered)": 0.01619318181818182,
+        "Exact-match precision": 0.0,
+        "chrF of answered": 0.6180807183454784,
+        "Answered": 171
+      },
+      {
+        "Similarity threshold": ">= 0.95",
+        "Coverage (sentences answered)": 0.0046401515151515155,
+        "Exact-match precision": 0.0,
+        "chrF of answered": 0.6132418452554652,
+        "Answered": 49
+      }
+    ],
+    "output_language_correct": 0.9962709757613425,
+    "overall_exact": 0.001231060606060606,
+    "overall_chrf": 0.24064253051242276,
+    "phrase_lookup": {
+      "queries": 2550,
+      "noisy_accuracy": 0.9984313725490196,
+      "clean_accuracy": 0.9996078431372549
+    }
+  },
+  "scorecard": [
+    {
+      "Component": "Language ID",
+      "Measure": "Accuracy",
+      "Value": 0.9760063770426465,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Macro precision",
+      "Value": 0.9778460244836552,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Macro recall",
+      "Value": 0.9600470739905849,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Macro F1",
+      "Value": 0.9677290311259156,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Weighted F1",
+      "Value": 0.97594247907971,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Top-3 accuracy",
+      "Value": 0.9962534874451973,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Accuracy on noisy chat-style text",
+      "Value": 0.9727381426863292,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Matthews correlation (MCC)",
+      "Value": 0.9756537084088224,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Cohen's kappa",
+      "Value": 0.9756475779080065,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Accuracy, 1-10 chars",
+      "Value": 0.9323529411764706,
+      "Status vs 94%": "BELOW 94%"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Accuracy, 11-20 chars",
+      "Value": 0.9510332434860737,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Accuracy, 21-50 chars",
+      "Value": 0.9754449571522742,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Accuracy, 51-100 chars",
+      "Value": 0.9913880445795339,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Accuracy, >100 chars",
+      "Value": 0.9984512132163139,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Regional languages",
+      "Measure": "F1, Hindi",
+      "Value": 0.9867986798679867,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Regional languages",
+      "Measure": "F1, Bhojpuri",
+      "Value": 0.9650582362728786,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Regional languages",
+      "Measure": "F1, Magahi",
+      "Value": 0.9649415692821369,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Regional languages",
+      "Measure": "F1, Maithili",
+      "Value": 0.9832214765100671,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Portuguese recall (not labelled Spanish)",
+      "Value": 1.0,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID",
+      "Measure": "Spanish recall (not labelled Portuguese)",
+      "Value": 1.0,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID, answer only when sure",
+      "Measure": "Accuracy of answered texts (confidence >= 0.84)",
+      "Value": 0.9913195893498039,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID, answer only when sure",
+      "Measure": "Accuracy of answered texts, 1-10 chars",
+      "Value": 0.9897610921501706,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID, answer only when sure",
+      "Measure": "Accuracy of answered texts, 11-20 chars",
+      "Value": 0.9793001478560868,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Language ID, answer only when sure",
+      "Measure": "Share of texts answered (coverage)",
+      "Value": 0.9550418493423675,
+      "Status vs 94%": "INFO (coverage, not a quality score)"
+    },
+    {
+      "Component": "Code-switching (supervised)",
+      "Measure": "Word tagging, Turkish-German (test split)",
+      "Value": 0.9879168680521991,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Code-switching (supervised)",
+      "Measure": "Word tagging, Frisian-Dutch (cross-validated)",
+      "Value": 0.9277238403451996,
+      "Status vs 94%": "BELOW 94%"
+    },
+    {
+      "Component": "Code-switching (supervised)",
+      "Measure": "Code-mixed sentence detection F1",
+      "Value": 0.8166259168704156,
+      "Status vs 94%": "BELOW 94%"
+    },
+    {
+      "Component": "Code-switching (supervised)",
+      "Measure": "Code-mixed sentence detection accuracy",
+      "Value": 0.7922437673130194,
+      "Status vs 94%": "BELOW 94%"
+    },
+    {
+      "Component": "Code-switching (automatic)",
+      "Measure": "Word tagging, Turkish-German (speech), language pair NOT given",
+      "Value": 0.9644755920734654,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Code-switching (automatic)",
+      "Measure": "Word tagging, Frisian-Dutch (speech), language pair NOT given",
+      "Value": 0.8624595469255664,
+      "Status vs 94%": "BELOW 94%"
+    },
+    {
+      "Component": "Hinglish (real, Hinglish-TOP)",
+      "Measure": "Hinglish vs English, accuracy",
+      "Value": 0.9916666666666667,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Hinglish (real, Hinglish-TOP)",
+      "Measure": "Hinglish queries flagged as code-mixed",
+      "Value": 0.9193333333333333,
+      "Status vs 94%": "BELOW 94%"
+    },
+    {
+      "Component": "Hinglish (real, Hinglish-TOP)",
+      "Measure": "English queries kept as English",
+      "Value": 0.996,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Hinglish (real, Hinglish-TOP)",
+      "Measure": "Romanised Hindi kept as Hindi (auto-transliterated)",
+      "Value": 0.9433333333333334,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Hinglish (author-written)",
+      "Measure": "Accuracy, 80 daily messages",
+      "Value": 0.85,
+      "Status vs 94%": "BELOW 94%"
+    },
+    {
+      "Component": "Translation memory",
+      "Measure": "Stored phrase found, chat-style typing",
+      "Value": 0.9984313725490196,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Translation memory",
+      "Measure": "Unseen sentences: exact-match precision (sim >= 0.80)",
+      "Value": 0.00808080808080808,
+      "Status vs 94%": "BELOW 94%"
+    },
+    {
+      "Component": "Translation memory",
+      "Measure": "Output is in the requested language",
+      "Value": 0.9962709757613425,
+      "Status vs 94%": "PASS"
+    },
+    {
+      "Component": "Translation memory",
+      "Measure": "Unseen sentences: exact match overall (no threshold)",
+      "Value": 0.001231060606060606,
+      "Status vs 94%": "BELOW 94%"
+    }
+  ],
+  "scorecard_summary": {
+    "measures": 38,
+    "pass": 29
+  },
+  "model_size_mb": 34.826828
+}

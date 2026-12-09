@@ -1,0 +1,3 @@
+Real corpus,How measured,Words tagged,Accuracy
+Turkish-German (speech),train split -> test split,12414,0.9879168680521991
+Frisian-Dutch (speech),5-fold cross-validation by sentence,3708,0.9277238403451996

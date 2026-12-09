@@ -1,0 +1,4 @@
+Message type,Messages,Called Hinglish (code-mixed),Called romanised Hindi,Called English
+Real Hinglish queries (human-written),1500,0.9193333333333333,0.068,0.012666666666666666
+Their English originals,1500,0.004,0.0,0.996
+"Romanised Hindi (Hindi test sentences, auto-transliterated)",300,0.056666666666666664,0.9433333333333334,0.0

@@ -1,0 +1,15 @@
+Language,Character n-grams with the largest SVM weights ( _ = space)
+English,th  _th  _you  you  ed_  the  _the  ou
+French,ou  ai  _est_  est_  oi  eu  onn  _et_
+German,ei  ch  ein  ich  _ist_  st_  _ist  ist_
+Spanish,ue  oy  _no_  ier  oy_  mos  _él_  _las_
+Portuguese,ão  lh  ão_  _um  eu_  _um_  ou_  nh
+Italian,to_  iamo  gli  tt  iam  ato  uo  cc
+Russian,_он  _эт  вы  _вы  это  _бы  _это  ает
+Hindi,_है  है  _को_  ने_  _ने_  _इस  _ने  ने
+Bhojpuri,_बा_  _ना_  बा_  इल  इल_  _बा  _ना  _गइ
+Maithili,मे_  ेँ  मे  ैत  ाक_  ेँ_  सँ  सँ_
+Magahi,_हे  _हल  _हे_  _हल_  _गे  हल_  _आउ  _आउ_
+Japanese,た。  た。_  い。  い。_  だ。  る。_  る。  です
+Arabic (Standard/Egyptian/Algerian),_ال  ك._  ا.  ال  ة._  ة.  ا._  وم
+Turkish,yor  ın  _bir  bir  yi_  tı  _bir_  bir_

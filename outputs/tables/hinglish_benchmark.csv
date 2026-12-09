@@ -1,0 +1,5 @@
+Message type,Messages,Correct,Accuracy
+Hinglish (Hindi + English mixed),40,38,0.95
+Romanised Hindi only,20,10,0.5
+English only,20,20,1.0
+Overall (80 daily messages),80,68,0.85

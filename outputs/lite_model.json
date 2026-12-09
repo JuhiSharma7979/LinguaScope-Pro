@@ -1,0 +1,16 @@
+{
+  "full": {
+    "accuracy": 0.9760063770426465,
+    "macro_f1": 0.9677290311259156,
+    "size_mb": 34.826828,
+    "weights_per_language": 60000,
+    "sentences_per_sec": 5945.7802290438485
+  },
+  "lite": {
+    "accuracy": 0.973774412116381,
+    "macro_f1": 0.9650851286352721,
+    "size_mb": 5.204443,
+    "weights_per_language": 5000,
+    "sentences_per_sec": 8273.757218135981
+  }
+}

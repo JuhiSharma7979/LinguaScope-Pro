@@ -1,0 +1,6 @@
+Model,Accuracy,Macro-F1,Speed (sent/s),One sentence (ms),Model size (MB),Training time
+Linear SVM (LinguaScope Pro),0.9760063770426465,0.9677290311259156,"5,487",3.08,34.8,5.8 min
+FastText,0.9596652052610601,0.9435287460271038,"22,984",0.05,326.9,1.0 min
+FastText (quantised),0.9583897967317656,0.940875886099802,"11,111",0.11,8.5,1.0 min
+"Transformer encoder (from scratch, char-level)",0.8379434037465125,0.8197853214401738,"1,393",27.36,2.0,31.0 min
+Pretrained XLM-RoBERTa language detector,,,,,,not measured: huggingface.co is not reachable from this machine

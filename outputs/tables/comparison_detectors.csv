@@ -1,0 +1,5 @@
+Detector,Languages it supports (of ours),Test sentences compared,Its accuracy,LinguaScope Pro on same sentences
+langdetect,49,1835,0.9160762942779291,0.9787465940054496
+langid,70,2245,0.8748329621380846,0.9795100222717149
+lingua,60,2088,0.9181034482758621,0.9798850574712644
+LinguaScope Pro (all languages),106,3000,0.9763333333333334,0.9763333333333334

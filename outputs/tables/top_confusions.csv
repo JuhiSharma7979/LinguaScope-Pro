@@ -1,0 +1,16 @@
+True language,Predicted as,Errors
+Danish,Norwegian (Bokmal/Nynorsk),23
+Slovenian,Serbo-Croatian (Bosnian/Croatian/Serbian),12
+Magahi,Bhojpuri,9
+Bulgarian,Macedonian,9
+Czech,Slovak,7
+Norwegian (Bokmal/Nynorsk),Danish,7
+Maithili,Magahi,6
+Bhojpuri,Hindi,5
+Cebuano,Tagalog,5
+Tagalog,Cebuano,5
+Novial,Interlingue,5
+Galician,Spanish,4
+Swedish,Norwegian (Bokmal/Nynorsk),4
+Central Dusun,Coastal Kadazan,4
+Czech,Serbo-Croatian (Bosnian/Croatian/Serbian),4

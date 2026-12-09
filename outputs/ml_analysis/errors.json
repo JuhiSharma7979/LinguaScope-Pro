@@ -1,0 +1,81 @@
+{
+  "n_errors": 301,
+  "n_test": 12545,
+  "share_same_family": 0.7740863787375415,
+  "share_short": 0.43853820598006643,
+  "share_below_threshold": 0.654485049833887,
+  "confident_mistakes": [
+    {
+      "text": "Saya dihentikan oleh kedai buku dan dibeli dan buku yang menarik.",
+      "true": "Central Dusun",
+      "predicted": "Malay / Indonesian",
+      "confidence": 1.0
+    },
+    {
+      "text": "\u05d4\u05de\u05e7\u05d5\u05dd \u05d9\u05e0\u05d7\u05dd \u05d0\u05ea\u05db\u05dd \u05d1\u05ea\u05d5\u05da \u05e9\u05e2\u05e8\u05d9 \u05d0\u05d1\u05dc\u05d9 \u05e6\u05d9\u05d5\u05df \u05d5\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd.",
+      "true": "Yiddish",
+      "predicted": "Hebrew",
+      "confidence": 0.9999855756759644
+    },
+    {
+      "text": "Kada sunudai toinsanan.",
+      "true": "Central Dusun",
+      "predicted": "Coastal Kadazan",
+      "confidence": 0.9999362230300903
+    },
+    {
+      "text": "On \u017eeli postati u\u010ditelj.",
+      "true": "Slovenian",
+      "predicted": "Serbo-Croatian (Bosnian/Croatian/Serbian)",
+      "confidence": 0.9999055862426758
+    },
+    {
+      "text": "Tom'un evi betondan yap\u0131lm\u0131\u015ft\u0131r.",
+      "true": "Slovak",
+      "predicted": "Turkish",
+      "confidence": 0.9998869895935059
+    },
+    {
+      "text": "Tam j\u011bzd\u017ai na\u0161 bus.",
+      "true": "Lower Sorbian",
+      "predicted": "Upper Sorbian",
+      "confidence": 0.9996737241744995
+    },
+    {
+      "text": "\u0939\u092e \u0939\u0940 \u0906\u0928 \u0920\u0917 \u0915\u0947 \u0930\u0939\u0902\u0924\u093e , \u092c\u093e\u0907\u0932\u0940 \u0906\u0926\u092e\u0940 \u0964",
+      "true": "Magahi",
+      "predicted": "Bhojpuri",
+      "confidence": 0.999398946762085
+    },
+    {
+      "text": "\u0414\u0430 \u043d\u0435 \u0441\u043c\u0435 \u0441\u0435 \u0437\u0430\u0433\u0443\u0431\u0438\u043b\u0438?",
+      "true": "Bulgarian",
+      "predicted": "Macedonian",
+      "confidence": 0.9991014003753662
+    },
+    {
+      "text": "Tes pomes es grand.",
+      "true": "Novial",
+      "predicted": "Interlingue",
+      "confidence": 0.9986780285835266
+    },
+    {
+      "text": "Koliko ti je Tom dol\u017ean?",
+      "true": "Slovenian",
+      "predicted": "Serbo-Croatian (Bosnian/Croatian/Serbian)",
+      "confidence": 0.9985608458518982
+    },
+    {
+      "text": "El anillo tiene un diamante.",
+      "true": "Spanish",
+      "predicted": "Chavacano",
+      "confidence": 0.9985254406929016
+    },
+    {
+      "text": "Mul on kissa.",
+      "true": "Finnish",
+      "predicted": "Estonian",
+      "confidence": 0.9983736276626587
+    }
+  ]
+}

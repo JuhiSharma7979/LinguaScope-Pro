@@ -1,0 +1,6 @@
+Error analysis,Value
+Test sentences,"12,545"
+Wrong predictions,301
+Errors between languages of the same family,77.41%
+Errors on texts of 20 characters or fewer,43.85%
+Errors the confidence gate would have caught (below threshold),65.45%

@@ -1,0 +1,104 @@
+{
+  "svm": {
+    "accuracy": 0.9760063770426465,
+    "macro_precision": 0.9778460244836552,
+    "macro_recall": 0.9600470739905849,
+    "macro_f1": 0.9677290311259156,
+    "sentences_per_sec": 5487.140038828448,
+    "latency_ms": 3.0833518505096436,
+    "size_mb": 34.826828,
+    "parameters": 6360000,
+    "train_seconds": 348.0,
+    "name": "Linear SVM (LinguaScope Pro)"
+  },
+  "fasttext": {
+    "accuracy": 0.9596652052610601,
+    "macro_precision": 0.9475777567250706,
+    "macro_recall": 0.9409615220986617,
+    "macro_f1": 0.9435287460271038,
+    "sentences_per_sec": 22984.061922049455,
+    "latency_ms": 0.04909992218017578,
+    "size_mb": 326.936372,
+    "parameters": 80378560,
+    "train_seconds": 58.79370880126953,
+    "name": "FastText"
+  },
+  "fasttext_q": {
+    "accuracy": 0.9583897967317656,
+    "macro_precision": 0.9427383674334726,
+    "macro_recall": 0.9405031385182623,
+    "macro_f1": 0.940875886099802,
+    "sentences_per_sec": 11111.298317001385,
+    "latency_ms": 0.10737419128417969,
+    "size_mb": 8.542199,
+    "parameters": null,
+    "train_seconds": 59.43950843811035,
+    "name": "FastText (quantised)"
+  },
+  "transformer": {
+    "accuracy": 0.8379434037465125,
+    "macro_precision": 0.83145193204736,
+    "macro_recall": 0.8140613436887026,
+    "macro_f1": 0.8197853214401738,
+    "sentences_per_sec": 1392.6324656407621,
+    "latency_ms": 27.356371879577637,
+    "size_mb": 1.9556,
+    "parameters": 469450,
+    "train_seconds": 1862.7896485328674,
+    "epochs": 10,
+    "name": "Transformer encoder (from scratch, char-level)",
+    "lr": 0.001,
+    "warmup_steps": 500
+  },
+  "pretrained": {
+    "name": "Pretrained XLM-RoBERTa language detector",
+    "status": "not measured: huggingface.co is not reachable from this machine"
+  },
+  "table": [
+    {
+      "Model": "Linear SVM (LinguaScope Pro)",
+      "Accuracy": 0.9760063770426465,
+      "Macro-F1": 0.9677290311259156,
+      "Speed (sent/s)": "5,487",
+      "One sentence (ms)": "3.08",
+      "Model size (MB)": "34.8",
+      "Training time": "5.8 min"
+    },
+    {
+      "Model": "FastText",
+      "Accuracy": 0.9596652052610601,
+      "Macro-F1": 0.9435287460271038,
+      "Speed (sent/s)": "22,984",
+      "One sentence (ms)": "0.05",
+      "Model size (MB)": "326.9",
+      "Training time": "1.0 min"
+    },
+    {
+      "Model": "FastText (quantised)",
+      "Accuracy": 0.9583897967317656,
+      "Macro-F1": 0.940875886099802,
+      "Speed (sent/s)": "11,111",
+      "One sentence (ms)": "0.11",
+      "Model size (MB)": "8.5",
+      "Training time": "1.0 min"
+    },
+    {
+      "Model": "Transformer encoder (from scratch, char-level)",
+      "Accuracy": 0.8379434037465125,
+      "Macro-F1": 0.8197853214401738,
+      "Speed (sent/s)": "1,393",
+      "One sentence (ms)": "27.36",
+      "Model size (MB)": "2.0",
+      "Training time": "31.0 min"
+    },
+    {
+      "Model": "Pretrained XLM-RoBERTa language detector",
+      "Accuracy": null,
+      "Macro-F1": null,
+      "Speed (sent/s)": null,
+      "One sentence (ms)": null,
+      "Model size (MB)": null,
+      "Training time": "not measured: huggingface.co is not reachable from this machine"
+    }
+  ]
+}

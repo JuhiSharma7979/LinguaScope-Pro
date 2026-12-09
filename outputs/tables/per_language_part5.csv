@@ -1,0 +1,3 @@
+Language,Family,Test sentences,Precision,Recall,F1
+Swiss German,Indo-European (Germanic),12,1.0,0.6666666666666666,0.8
+Novial,Constructed,26,0.9473684210526315,0.6923076923076923,0.8

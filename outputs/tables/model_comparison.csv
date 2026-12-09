@@ -1,0 +1,5 @@
+Model,Accuracy,Macro-F1,Training time (s),Model size (MB)
+Hashed char+word n-grams + linear SVM (ours),0.9516666666666667,0.9207889799556135,56.1,16.5
+TF-IDF char 1-4 + Naive Bayes,0.8806666666666667,0.8290022420079857,8.3,164.8
+TF-IDF char 1-4 + SGD linear classifier,0.9366666666666666,0.8872416778129444,8.7,164.8
+TF-IDF word unigrams + Naive Bayes,0.8296666666666667,0.7696984998280947,1.0,54.3

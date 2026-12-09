@@ -1,0 +1,40 @@
+Component,Measure,Value,Status vs 94%
+Language ID,Accuracy,0.9760063770426465,PASS
+Language ID,Macro precision,0.9778460244836552,PASS
+Language ID,Macro recall,0.9600470739905849,PASS
+Language ID,Macro F1,0.9677290311259156,PASS
+Language ID,Weighted F1,0.97594247907971,PASS
+Language ID,Top-3 accuracy,0.9962534874451973,PASS
+Language ID,Accuracy on noisy chat-style text,0.9727381426863292,PASS
+Language ID,Matthews correlation (MCC),0.9756537084088224,PASS
+Language ID,Cohen's kappa,0.9756475779080065,PASS
+Language ID,"Accuracy, 1-10 chars",0.9323529411764706,BELOW 94%
+Language ID,"Accuracy, 11-20 chars",0.9510332434860737,PASS
+Language ID,"Accuracy, 21-50 chars",0.9754449571522742,PASS
+Language ID,"Accuracy, 51-100 chars",0.9913880445795339,PASS
+Language ID,"Accuracy, >100 chars",0.9984512132163139,PASS
+Regional languages,"F1, Hindi",0.9867986798679867,PASS
+Regional languages,"F1, Bhojpuri",0.9650582362728786,PASS
+Regional languages,"F1, Magahi",0.9649415692821369,PASS
+Regional languages,"F1, Maithili",0.9832214765100671,PASS
+Language ID,Portuguese recall (not labelled Spanish),1.0,PASS
+Language ID,Spanish recall (not labelled Portuguese),1.0,PASS
+"Language ID, answer only when sure",Accuracy of answered texts (confidence >= 0.84),0.9913195893498039,PASS
+"Language ID, answer only when sure","Accuracy of answered texts, 1-10 chars",0.9897610921501706,PASS
+"Language ID, answer only when sure","Accuracy of answered texts, 11-20 chars",0.9793001478560868,PASS
+"Language ID, answer only when sure",Share of texts answered (coverage),0.9550418493423675,"INFO (coverage, not a quality score)"
+Code-switching (supervised),"Word tagging, Turkish-German (test split)",0.9879168680521991,PASS
+Code-switching (supervised),"Word tagging, Frisian-Dutch (cross-validated)",0.9277238403451996,BELOW 94%
+Code-switching (supervised),Code-mixed sentence detection F1,0.8166259168704156,BELOW 94%
+Code-switching (supervised),Code-mixed sentence detection accuracy,0.7922437673130194,BELOW 94%
+Code-switching (automatic),"Word tagging, Turkish-German (speech), language pair NOT given",0.9644755920734654,PASS
+Code-switching (automatic),"Word tagging, Frisian-Dutch (speech), language pair NOT given",0.8624595469255664,BELOW 94%
+"Hinglish (real, Hinglish-TOP)","Hinglish vs English, accuracy",0.9916666666666667,PASS
+"Hinglish (real, Hinglish-TOP)",Hinglish queries flagged as code-mixed,0.9193333333333333,BELOW 94%
+"Hinglish (real, Hinglish-TOP)",English queries kept as English,0.996,PASS
+"Hinglish (real, Hinglish-TOP)",Romanised Hindi kept as Hindi (auto-transliterated),0.9433333333333334,PASS
+Hinglish (author-written),"Accuracy, 80 daily messages",0.85,BELOW 94%
+Translation memory,"Stored phrase found, chat-style typing",0.9984313725490196,PASS
+Translation memory,Unseen sentences: exact-match precision (sim >= 0.80),0.00808080808080808,BELOW 94%
+Translation memory,Output is in the requested language,0.9962709757613425,PASS
+Translation memory,Unseen sentences: exact match overall (no threshold),0.001231060606060606,BELOW 94%
