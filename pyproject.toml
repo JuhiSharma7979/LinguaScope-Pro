@@ -1,0 +1,27 @@
+[project]
+name = "linguascope-pro"
+version = "3.0.0"
+description = "Language identification, Hinglish-aware translation, message intelligence, sentiment and writing assistance"
+requires-python = ">=3.11"   # scikit-learn 1.8 (needed for the saved models) has no 3.10 wheels
+dependencies = ["numpy", "scipy", "scikit-learn==1.8.*", "pandas", "joblib", "pycountry",
+                "indic-transliteration", "pydantic>=2.6", "langdetect"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.50", "matplotlib"]
+api = ["fastapi", "uvicorn"]
+translate = ["deep-translator"]
+ml = ["transformers>=4.40", "torch", "sentencepiece", "sacremoses"]
+dev = ["pytest", "httpx", "nbformat"]
+compare = ["fasttext-wheel", "tensorflow-cpu", "sacrebleu"]
+
+[project.scripts]
+linguascope = "linguascope_cli:main"
+
+[tool.setuptools]
+packages = ["linguascope_core"]
+py-modules = ["linguascope", "linguascope_cli", "api_server", "languages", "lid_model", "lid_data",
+              "codemix", "codemix_models", "hinglish", "translator", "message_intel", "scam_shield",
+              "sentiment_utils", "writing_assistant", "utils"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

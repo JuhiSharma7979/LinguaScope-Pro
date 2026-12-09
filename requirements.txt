@@ -1,0 +1,23 @@
+# ---- core (Python 3.11+) ----
+numpy
+scipy
+pandas
+joblib
+scikit-learn==1.8.*      # the saved models were trained with 1.8; rebuild with train.py for other versions
+pydantic>=2.6
+pycountry
+indic-transliteration
+langdetect
+# ---- app + API ----
+streamlit>=1.50
+fastapi                  # optional: `python api_server.py --fastapi` (the stdlib server needs nothing)
+uvicorn
+matplotlib
+# ---- translation of unseen sentences: one engine is enough ----
+deep-translator          # online Google engine, no API key (comment out for a fully offline install)
+# ---- tests ----
+pytest
+httpx
+nbformat
+# ---- research scripts only (evaluate.py, diagrams, paper) ----
+# sacrebleu langid lingua-language-detector graphviz python-docx python-pptx

@@ -1,0 +1,11 @@
+# Offline neural translation (NLLB-200 or Marian) and the optional transformer sentiment backend.
+# Large download: torch (~200 MB CPU wheel) + the model on first use (~2.5 GB for NLLB-600M,
+# ~300 MB per Marian pair). Use HF_TRANSLATION_MODEL in .env to choose.
+#   CPU-only torch:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+transformers>=4.40
+torch
+sentencepiece
+sacremoses
+# argostranslate          # alternative small offline engine (python scripts/install_argos.py en hi)
+# sentence-transformers   # Language Lab "Text Comparison" semantic mode

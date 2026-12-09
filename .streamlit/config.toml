@@ -1,0 +1,75 @@
+# LinguaScope Pro theme: "indigo and marigold".
+# Headings: Tiro Devanagari Hindi (one serif designed for both Devanagari and Latin).
+# Body: Mukta (bilingual humanist sans). Both are bundled in static/fonts (SIL OFL),
+# so the app looks the same with no internet connection.
+
+[server]
+enableStaticServing = true
+
+[theme]
+font = "Mukta, sans-serif"
+headingFont = "Tiro Devanagari Hindi, serif"
+headingFontWeights = [400, 400, 400, 600, 600, 600]
+headingFontSizes = ["2.6rem", "1.85rem", "1.4rem", "1.15rem", "1rem", "0.9rem"]
+baseFontSize = 16
+baseRadius = "0.55rem"
+buttonRadius = "0.55rem"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#3D4BA8"
+backgroundColor = "#F7F8FB"
+secondaryBackgroundColor = "#ECEEF7"
+textColor = "#1E2448"
+borderColor = "#D6DAEA"
+linkColor = "#3D4BA8"
+redColor = "#B8403A"
+greenColor = "#2E7D5B"
+orangeColor = "#C9801C"
+blueColor = "#3D4BA8"
+
+[theme.dark]
+primaryColor = "#8F9CFF"
+backgroundColor = "#141833"
+secondaryBackgroundColor = "#1D2246"
+textColor = "#E6E8F5"
+borderColor = "#2E3566"
+linkColor = "#A9B3FF"
+redColor = "#E2726B"
+greenColor = "#5BBF8E"
+orangeColor = "#E3A13B"
+blueColor = "#8F9CFF"
+
+[theme.sidebar]
+showWidgetBorder = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[[theme.fontFaces]]
+family = "Mukta"
+url = "app/static/fonts/Mukta-Regular.ttf"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Mukta"
+url = "app/static/fonts/Mukta-Medium.ttf"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Mukta"
+url = "app/static/fonts/Mukta-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Mukta"
+url = "app/static/fonts/Mukta-Bold.ttf"
+weight = 700
+
+[[theme.fontFaces]]
+family = "Tiro Devanagari Hindi"
+url = "app/static/fonts/TiroDevanagariHindi-Regular.ttf"
+weight = 400

@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}\usepackage{graphicx,booktabs,longtable,float,array,amsmath,xcolor,colortbl,hyperref,adjustbox,amssymb}
+\usepackage{caption}\captionsetup{font=small,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\renewcommand{\arraystretch}{1.15}
+\title{\textbf{LinguaScope Pro: Large-Scale Language Identification, Code-Switch Analysis and Language Conversion for Everyday Multilingual Text}}
+\author{Juhi Kumari Sharma\\ \small B.Tech AIML, BIT Mesra, Patna Campus}
+\date{18 October 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent Language identification is the first step of most multilingual text pipelines, but systems built on small, clean datasets often fail on the short, informal and code-mixed messages used in daily life. This study aims to build and evaluate an offline system that identifies many languages, analyses code-switching, supports language conversion and states clearly when it is unsure. The novelty lies in the joint design of a large, balanced, multi-domain dataset of 125,391 sentences in 106 language labels, including Bhojpuri, Maithili and Magahi; a compact linear support vector machine over hashed character and word n-grams with a calibrated confidence gate; supervised code-switch models trained on real code-mixed corpora; and an offline translation memory. A linear model, FastText and a Transformer trained from scratch are compared on identical data. On 12,545 held-out sentences the proposed model reaches 97.60\% accuracy and 96.77\% macro-F1, against 95.97\% for FastText and 83.79\% for the Transformer. Hindi, Bhojpuri, Magahi and Maithili are separated with F1 between 96.49\% and 98.68\%, and no Portuguese or Spanish test sentence is confused with the other. Texts answered under the confidence gate are correct 99.13\% of the time, with 95.50\% of texts answered. Hinglish is separated from English with 99.17\% accuracy on real human-written queries, and Turkish-German words are tagged with 98.79\% accuracy. Of 38 scored measures, 29 reach 94\%. The results show that a compact linear model trained on large balanced data is accurate, fast and small enough for offline use. Code-mixed sentence detection, Frisian-Dutch tagging, very short texts and translation of unseen sentences remain below 94\% and are reported as measured.\par\medskip\noindent\textbf{Keywords:} language identification; code-switching; Hinglish; Bhojpuri; Maithili; Magahi; FastText; Transformer; character n-grams; multilingual NLP\end{abstract}
+\section{Introduction}
+Language identification (LID) is the first step of most multilingual text pipelines and is often presented as a solved problem ~\cite{jauhiainen}. It is not solved for the text people actually write: short messages, informal spelling, mixed scripts, closely related languages and sentences that switch between two languages. An earlier prototype of this work identified eight languages from 208 hand-written sentences and was tested on 42 sentences, which is too little to support any claim about everyday use.
+
+This paper presents LinguaScope Pro, a rebuilt offline system. Its contributions are summarised below.
+
+\begin{itemize}\setlength\itemsep{1pt}\item A large, de-duplicated, multi-domain dataset of 125,391 sentences in 106 language labels, class-balanced by a per-language cap, with Bhojpuri, Maithili and Magahi added to Hindi.\item A compact linear-SVM identifier with a calibrated confidence and a 'not sure' mode, compared on identical data with FastText ~\cite{fasttext} and a Transformer ~\cite{vaswani} for accuracy, speed and size.\item Supervised code-switch models evaluated on 2,680 real code-switched sentences, and a Hinglish tagger evaluated on real human-written Hinglish ~\cite{cst5}.\item An offline language-conversion module that reports a confidence and abstains instead of guessing.\item A transparent scorecard that reports every measure against a 94\% goal, including those that fall short.\end{itemize}
+\section{Related Work}
+Surveys of language identification cover character n-gram, word-level and neural methods ~\cite{jauhiainen}. Classical tools such as langid.py ~\cite{langid}, langdetect ~\cite{langdetect} and Lingua ~\cite{lingua} rely on n-gram statistics. FastText ~\cite{fasttext} popularised fast linear text classification with sub-word features, and multilingual pretrained Transformers ~\cite{xlmr} give strong accuracy at a much higher computational cost.
+
+Applied studies report very high accuracy on small language sets: a language detection engine for mobile texting ~\cite{gothe}, a deep-learning identifier with embedding visualisation ~\cite{wyawhare} and a word-length algorithm for under-resourced languages ~\cite{selamat}. Microblog work shows why short, unedited text is harder ~\cite{carter}. These studies use different datasets and protocols, so their numbers cannot be compared with one another.
+
+Code-switching resources are scarcer. Real corpora include the Turkish-German SAGT corpus ~\cite{sagt}, the Frisian-Dutch Fame and Telugu-English TECT treebanks from Universal Dependencies ~\cite{ud}, and the human-annotated Hinglish-TOP queries ~\cite{cst5} derived from TOPv2 ~\cite{topv2}. Benchmarks such as GLUECoS ~\cite{gluecos} motivate evaluation on real mixed text rather than on synthetic mixtures.
+
+\section{Problem Formulation}
+Let x be a text and K the set of language labels. The first task is to predict the language of x; the second is to label every word w\_i of x with a language l\_i and decide whether x is code-mixed; the third is to convert x from a source language s to a target language t:
+
+\begin{equation}\hat{y}=\arg\max_{k\in K}\,p(k\mid x)\end{equation}
+\begin{equation}\hat{l}_{1:n}=\arg\max_{l_{1:n}}\sum_{i=1}^{n}\log p(l_i\mid w_i)-\gamma\sum_{i=2}^{n}\mathbb{1}[l_i\neq l_{i-1}]\end{equation}
+\begin{equation}\hat{t}=\mathrm{TM}(x;\,s\rightarrow t)\ \text{if}\ \mathrm{sim}(x,x^{*})\geq\tau_t,\ \text{otherwise abstain}\end{equation}
+The literature reviewed above leaves the following research gaps. For each, the approach taken in this work is stated.
+
+\begin{itemize}\setlength\itemsep{1pt}\item Gap 1 - small evaluation data and few languages (5 to 17 languages in the cited studies ~\cite{gothe}\,\cite{wyawhare}\,\cite{selamat}\,\cite{carter}), and no coverage of regional languages such as Bhojpuri, Maithili and Magahi. Proposed: a dataset of 125,391 sentences in 106 labels, balanced by a per-language cap, with the three regional languages added.\item Gap 2 - short, noisy and informal text is rarely tested, and accuracy is reported without saying when the system is unsure. Proposed: noise augmentation of the training data and a calibrated confidence gate that answers only when sure.\item Gap 3 - code-switching is seldom evaluated on real data, and Hinglish needs real human-written examples. Proposed: supervised sentence and word models trained and tested on real corpora, and a Hinglish tagger trained on Hinglish-TOP.\item Gap 4 - linear models, FastText and Transformers are compared across different data and protocols. Proposed: all models trained and tested on identical sentences, with speed, size and training time reported.\item Gap 5 - language conversion normally needs large neural models and can return confident but wrong text. Proposed: an offline translation memory that returns a confidence and abstains below a threshold.\item Gap 6 - published numbers cannot be ranked against each other. Proposed: like-for-like comparison with ready-made detectors on the same sentences, and published results shown only for context.\end{itemize}
+\section{Proposed Methodology}
+The complete methodology is shown in Fig. 1. Text is collected and balanced (Dataset), normalised and augmented (Preprocessing), converted to hashed character and word features (Feature extraction) and classified by one linear model per language whose calibrated confidence decides whether the system answers or says 'not sure' (Classification). Confident results feed the code-switch analyser and the language conversion module, and every stage is measured on held-out test data.
+
+\begin{figure}[H]\centering\includegraphics[width=0.72\linewidth]{figures/06_methodology_pipeline.png}\caption{Pipeline of the complete methodology.}\end{figure}
+\subsection{Dataset}
+All data are public and are rebuilt by one script. Monolingual sentences come from Tatoeba ~\cite{tatoeba} (everyday sentences, 112 languages), Europarl ~\cite{europarl} (parliament speech), the Universal Declaration of Human Rights and Genesis texts ~\cite{nltk}, the prototype's seed sentences and, for Devanagari-script languages, the IIT (BHU) corpora ~\cite{iitbhu} for Bhojpuri, Magahi and Maithili plus the Hindi treebank ~\cite{ud}. Table 1 lists the sources. Each language is capped at 3,000 sentences (median 1,000; 61 languages have 1,000 or more), which lowers the largest-to-smallest class ratio to 30:1; 7 languages have fewer than 200 sentences and are reported individually in the supplementary per-language file.
+
+\begin{table}[H]\centering\small\caption{Data sources of the monolingual dataset.}
+\begin{adjustbox}{max width=\linewidth,center}\begin{tabular}{lrrrr}\toprule
+\textbf{Source} & \textbf{Domain} & \textbf{Sentences} & \textbf{Languages} & \textbf{Avg. chars} \\ \midrule
+Bible & Religious text & 2453 & 6 & 71.60 \\
+Europarl & Parliament speech & 20722 & 11 & 139.80 \\
+IIT-BHU / UD Hindi & News and literature & 11527 & 4 & 78.40 \\
+Project seed & Daily life & 146 & 8 & 40.90 \\
+Tatoeba & Daily life & 87350 & 103 & 30.60 \\
+UDHR & Legal text & 3193 & 55 & 136.90 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+Sentences are normalised and de-duplicated on a case- and punctuation-insensitive key and texts that occur under more than one label are removed, so no sentence appears in both training and test data. A stratified 80/10/10 split gives 100,301 training, 12,545 validation and 12,545 test sentences. Near-identical written varieties (Bosnian/Croatian/Serbian, Malay/Indonesian, Norwegian Bokmal/Nynorsk, Arabic varieties, Chinese varieties and Berber/Kabyle) share one label because they cannot be separated reliably from a short sentence. For language conversion the dataset also holds 88,792 aligned sentence pairs between the languages and English.
+
+\begin{table}[H]\centering\small\caption{Real code-switched corpora and the real Hinglish corpus.}
+\begin{adjustbox}{max width=\linewidth,center}\begin{tabular}{lrrrr}\toprule
+\textbf{Corpus} & \textbf{Language pair} & \textbf{Sentences} & \textbf{Genuinely mixed} & \textbf{Avg. words} \\ \midrule
+FAME & Frisian-Dutch & 400 & 282 & 9.30 \\
+SAGT & Turkish-German & 2183 & 1887 & 15.20 \\
+TECT & Telugu-English & 97 & 96 & 3.80 \\
+Hinglish-TOP ~\cite{cst5} & Hindi-English (romanised) & 10,896 & all (by design) & 8.8 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+The first three corpora carry word-level language tags and are used to train and test the code-switch models on their official training and test splits. Hinglish-TOP holds human-written Hindi-English queries, each paired with its English original; its training part supplies the Hinglish word model and its official test part is used only for the final measurement.
+
+\subsection{Preprocessing}
+Text is normalised with Unicode NFKC, converted to lower case, stripped of URLs and has every digit mapped to 0. To prepare the model for informal messages, 20\% of the training sentences are copied with chat-style noise (case changes, missing punctuation, one-letter typos, links and emoji). Validation data are used only to fit the confidence calibration and the smoothing parameters; test data are never used for any choice.
+
+\subsection{Feature extraction}
+Each text is described by hashed character 1-5 grams, taken inside word boundaries, together with hashed word unigrams ~\cite{hashing}. Hashing removes the need to store a vocabulary, which keeps the model small. Counts are converted to sub-linear TF-IDF weights and each vector is L2-normalised:
+
+\begin{equation}w(t,d)=\bigl(1+\ln \mathrm{tf}(t,d)\bigr)\Bigl(\ln\frac{1+N}{1+\mathrm{df}(t)}+1\Bigr)\end{equation}
+\subsection{Classification}
+One linear support vector machine ~\cite{svm} is trained per language (one-versus-rest, balanced class weights) and its weights are pruned to a sparse matrix. The score of language k is converted to a probability by a temperature-scaled softmax ~\cite{calibration} whose temperature T is fitted on the validation set:
+
+\begin{equation}s_k(x)=\mathbf{w}_k\cdot x+b_k\end{equation}
+\begin{equation}p_k(x)=\frac{\exp\bigl(T\,s_k(x)\bigr)}{\sum_{j}\exp\bigl(T\,s_j(x)\bigr)}\end{equation}
+A threshold tau on the highest probability decides whether the system answers or says 'not sure':
+
+\begin{equation}\mathrm{output}(x)=\begin{cases}\arg\max_k p_k(x)&\text{if }\max_k p_k(x)\geq\tau\\ \text{not sure (top-3 guesses)}&\text{otherwise}\end{cases}\end{equation}
+The threshold tau = 0.84 is chosen on validation data as the lowest value for which answered texts are right at least 99\% of the time. For comparison, FastText ~\cite{fasttext} (character n-grams, dimension 64, 15 epochs; also quantised) and a small character-level Transformer encoder ~\cite{vaswani} (two layers, four heads, width 96, trained from scratch) are trained on the same sentences. A pretrained multilingual Transformer ~\cite{xlmr} is supported by a script that runs when the model can be downloaded.
+
+Code-switch classification has three parts. First, every word is scored over the candidate languages and the labels are smoothed by a Viterbi search that charges a penalty gamma for each language change (the objective of the second task above). Second, a gradient-boosted sentence detector decides whether a sentence is code-mixed from language-pair-independent features (disagreement of the words with the sentence language, number of switches, confidence of the word scores); it is trained on Turkish-German data only. Third, domain-adapted word taggers for a known language pair use character n-grams, neighbouring words and the language-ID scores of the word and its neighbours; when the pair is not given, it is detected when both languages of a known pair are among the most likely languages of the sentence. Hinglish words are tagged by a logistic model that uses the word, its characters and its neighbours:
+
+\begin{equation}p(\mathrm{hin}\mid w_i)=\sigma\bigl(\boldsymbol{\theta}\cdot\phi(w_{i-1},w_i,w_{i+1})\bigr)\end{equation}
+Its training labels come from Hinglish-TOP: a word of the Hinglish query that does not occur in the English original is counted as romanised Hindi, and a word that does is counted as English. Language conversion looks up the stored sentence closest to the input in character n-gram TF-IDF space, uses English as a pivot for other language pairs and abstains when the similarity is below a threshold:
+
+\begin{equation}\mathrm{sim}(x,x^{*})=\frac{\mathbf{v}_x\cdot\mathbf{v}_{x^{*}}}{\lVert\mathbf{v}_x\rVert\,\lVert\mathbf{v}_{x^{*}}\rVert}\end{equation}
+\section{Results and Discussion}
+All experiments are offline simulations on one machine: an Intel Xeon 2.10 GHz processor with a single core and 3 GB of memory running Linux, with no GPU. The system is written in Python 3.12 using scikit-learn 1.8 ~\cite{sklearn}, NumPy, SciPy and pandas; FastText and TensorFlow 2.21 (CPU) ~\cite{tensorflow} are used for the comparison models. Every split and sample uses a fixed random seed (42), so the results can be reproduced from the project scripts. The Transformer was trained for 10 epochs with the Adam optimiser and a learning rate of 1e-3 with warm-up, chosen on validation data. Speed is measured on 2,000 sentences on one thread.
+
+The metrics are accuracy, precision, recall and F1 per language, averaged with equal weight over languages (macro) or by support (weighted), top-3 accuracy, the Matthews correlation coefficient, Cohen's kappa and the expected calibration error (ECE). With TP, FP and FN the true positives, false positives and false negatives of language k and K the number of languages:
+
+\begin{equation}\mathrm{Accuracy}=\frac{\text{correct predictions}}{\text{all predictions}}\end{equation}
+\begin{equation}P_k=\frac{TP_k}{TP_k+FP_k},\qquad R_k=\frac{TP_k}{TP_k+FN_k}\end{equation}
+\begin{equation}F1_k=\frac{2P_kR_k}{P_k+R_k},\qquad \text{macro-}F1=\frac{1}{K}\sum_{k=1}^{K}F1_k\end{equation}
+\begin{equation}\mathrm{ECE}=\sum_{b=1}^{B}\frac{n_b}{n}\,\bigl|\,\mathrm{acc}_b-\mathrm{conf}_b\,\bigr|\end{equation}
+Translation is measured by exact match and by chrF ~\cite{chrf}.
+
+\subsection{Language identification performance}
+\begin{table}[H]\centering\small\caption{Language identification on 12,545 held-out test sentences.}
+\begin{adjustbox}{max width=\linewidth,center}\begin{tabular}{lr}\toprule
+\textbf{Measure} & \textbf{Value} \\ \midrule
+Languages (labels) & 106 \\
+Accuracy & 97.60\% \\
+Accuracy, 95\% bootstrap interval & 97.32\% to 97.88\% \\
+Macro precision & 97.78\% \\
+Macro recall & 96.00\% \\
+Macro F1 & 96.77\% \\
+Macro F1, 95\% bootstrap interval & 96.19\% to 97.22\% \\
+Weighted F1 & 97.59\% \\
+Top-3 accuracy & 99.63\% \\
+Noisy chat-style text & 97.27\% \\
+Matthews correlation & 97.57\% \\
+Cohen's kappa & 97.56\% \\
+Expected calibration error & 0.66\% \\
+Languages with F1 $\geq$ 94\% & 84 of 106 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+All aggregate measures exceed 94\%. The model is also well calibrated (ECE 0.66\%) and keeps 97.27\% accuracy on noisy chat-style text. By domain, accuracy is 99.85\% on parliament speech, 99.07\% on legal text and 97.04\% on everyday sentences, the hardest domain because its sentences are shortest. 84 of 106 languages reach an F1 of at least 94\%.
+
+\begin{table}[H]\centering\small\caption{Accuracy by text length, and accuracy when the system answers only if confident (tau = 0.84).}
+\begin{adjustbox}{max width=\linewidth,center}\begin{tabular}{lrrrr}\toprule
+\textbf{Text length} & \textbf{Texts} & \textbf{Accuracy, every text answered} & \textbf{Texts answered} & \textbf{Accuracy of answered texts} \\ \midrule
+All texts & 12545 & 97.60\% & 95.50\% & 99.13\% \\
+1-10 chars & 340 & 93.24\% & 86.18\% & 98.98\% \\
+11-20 chars & 2226 & 95.10\% & 91.15\% & 97.93\% \\
+21-50 chars & 6068 & 97.54\% & 95.27\% & 99.14\% \\
+51-100 chars & 1974 & 99.14\% & 98.48\% & 99.64\% \\
+>100 chars & 1937 & 99.85\% & 99.85\% & 99.90\% \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+Accuracy rises with length. Texts of ten characters or fewer reach 93.24\% when every text must be answered, because such inputs (often names or words shared by several languages) hold little evidence. With the confidence gate the answered texts are right 99.13\% of the time overall and 98.98\% for ten characters or fewer, at the price of answering 95.50\% of all texts and 86.18\% of the shortest ones.
+
+\begin{figure}[H]\centering\includegraphics[width=0.6\linewidth]{figures/learning_curve.png}\caption{Learning curve: test accuracy and macro-F1 against the number of training sentences.}\end{figure}
+Accuracy rises from 81.42\% with 2,000 training sentences to 97.62\% with all 100,301, and the curve has not completely flattened, so more data would probably help further. A bootstrap of the test set (1,000 resamples) gives the 95\% intervals in Table 3, so the 97.60\% accuracy is known to within about 0.28 points.
+
+The model is not memorising sentences: the character n-grams with the largest weights are real language markers (for example 'the' and 'you' for English and 'est' and 'et' for French). Of the 301 test errors, 77\% are between languages of the same family, 44\% are on texts of 20 characters or fewer and 65\% fall below the confidence threshold, so the 'not sure' gate would flag them. Some confident mistakes are label noise in the source corpora, such as a Malay sentence labelled Central Dusun.
+
+\begin{figure}[H]\centering\includegraphics[width=0.9\linewidth]{figures/f1_all_languages.png}\caption{F1 of every language, sorted.}\end{figure}
+\subsection{Comparison of model families}
+\begin{table}[H]\centering\small\caption{Linear SVM, FastText and Transformer on identical training and test sentences.}
+\begin{tabular}{p{0.260\linewidth}p{0.073\linewidth}p{0.073\linewidth}p{0.094\linewidth}p{0.073\linewidth}p{0.348\linewidth}}\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Macro-F1} & \textbf{Speed (sent/s)} & \textbf{Size (MB)} & \textbf{Training} \\ \midrule
+Linear SVM (LinguaScope Pro) & 97.60\% & 96.77\% & 5,487 & 34.8 & 5.8 min \\
+FastText & 95.97\% & 94.35\% & 22,984 & 326.9 & 1.0 min \\
+FastText (quantised) & 95.84\% & 94.09\% & 11,111 & 8.5 & 1.0 min \\
+Transformer encoder (from scratch, char-level) & 83.79\% & 81.98\% & 1,393 & 2.0 & 31.0 min \\
+Pretrained XLM-RoBERTa language detector & n/a & n/a & n/a & n/a & not measured: huggingface.co is not reachable from this machine \\
+\bottomrule\end{tabular}\end{table}
+The linear SVM is the most accurate model (97.60\%), ahead of FastText (95.97\%) and the Transformer (83.79\%). FastText is the fastest (22,984 sentences per second) and its quantised form is the smallest of the strong models (8.5 MB at 95.84\%). The Transformer is small (2.0 MB) but was trained from scratch for a short budget on one CPU core, so it says little about large pretrained Transformers; the pretrained model could not be downloaded in this environment and is therefore not measured.
+
+\begin{figure}[H]\centering\includegraphics[width=0.7\linewidth]{figures/model_families.png}\caption{Accuracy against inference speed; bubble area shows model size.}\end{figure}
+On the test set the SVM is 1.63 points more accurate than FastText (95\% bootstrap interval 1.33 to 1.93); McNemar's exact test on the 283 sentences only the SVM gets right and the 78 only FastText gets right gives p < 0.001, so the difference is statistically significant.
+
+Hyper-parameter sensitivity was checked on 25,000 training sentences and 6,000 validation sentences. Validation accuracy changes little across the regularisation constant C (94.97\% for 0.1, 95.47\% for 0.5 and 95.58\% for 2) and the longest character n-gram (95.27\% for 3 and 95.47\% for 5). Pruning each language to its 5,000 largest weights shrinks the model from 50.9 MB to 4.2 MB at a cost of only 0.33 points. Applying the same pruning to the final model gives a lightweight model of 5.2 MB (against 34.8 MB) with 97.38\% test accuracy and 8,274 sentences per second, which is suitable for phones and other small devices.
+
+\subsection{Regional and closely related languages}
+\begin{table}[H]\centering\small\caption{Results for the Devanagari-script Indo-Aryan languages and for Portuguese, Spanish and related Romance languages.}
+\begin{adjustbox}{max width=\linewidth,center}\begin{tabular}{lrrrr}\toprule
+\textbf{Language} & \textbf{Test sentences} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\ \midrule
+Hindi & 300 & 97.71\% & 99.67\% & 98.68\% \\
+Bhojpuri & 300 & 96.35\% & 96.67\% & 96.51\% \\
+Magahi & 300 & 96.66\% & 96.33\% & 96.49\% \\
+Maithili & 300 & 98.99\% & 97.67\% & 98.32\% \\
+Portuguese & 300 & 99.00\% & 99.33\% & 99.17\% \\
+Spanish & 300 & 96.07\% & 97.67\% & 96.86\% \\
+Galician & 106 & 95.10\% & 91.51\% & 93.27\% \\
+Catalan & 106 & 97.09\% & 94.34\% & 95.69\% \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+Hindi, Bhojpuri, Magahi and Maithili are separated with F1 between 96.49\% and 98.68\%; the most frequent mix-up is Magahi labelled Bhojpuri (3.00\% of Magahi test sentences). No Portuguese test sentence is labelled Spanish and no Spanish sentence is labelled Portuguese (300 test sentences each, drawn from the same collections as the training data), while Asturian is still often labelled Spanish (21.05\%).
+
+\subsection{Code-switching on real data}
+\begin{table}[H]\centering\small\caption{Code-switch results on real corpora.}
+\begin{tabular}{p{0.133\linewidth}p{0.218\linewidth}p{0.363\linewidth}p{0.206\linewidth}}\toprule
+\textbf{Task} & \textbf{Data} & \textbf{Condition} & \textbf{Result} \\ \midrule
+Word tagging & Turkish-German speech & pair known, adapted tagger & 98.79\% accuracy \\
+Word tagging & Frisian-Dutch speech & pair known, 5-fold cross-validation & 92.77\% accuracy \\
+Word tagging & Turkish-German speech & pair not given, detected automatically & 96.45\% accuracy \\
+Word tagging & Frisian-Dutch speech & pair not given, detected automatically (cross-validated) & 86.25\% accuracy \\
+Code-mix detection & Turkish-German and Frisian-Dutch & supervised detector & F1 81.66\% (P 78.18\%, R 85.47\%) \\
+Code-mix detection & Frisian-Dutch only & pair never seen in training & F1 82.87\% \\
+Code-mix detection & Turkish-German and Frisian-Dutch & earlier rule-based method & F1 63.13\% \\
+\bottomrule\end{tabular}\end{table}
+Supervised training raised the F1 of code-mix detection from 63.13\% to 81.66\%, and domain-adapted taggers reach 98.79\% for Turkish-German when the pair is known. When the pair is not given, it is detected from the sentence's 12 most likely languages (a width chosen on validation data) and the adapted tagger is then applied; this raises word accuracy from 80.89\% to 96.45\% for Turkish-German and from 61.20\% to 86.25\% for Frisian-Dutch. The pair is detected in 80.6\% and 78.2\% of the sentences, and the taggers fire wrongly on 1.8\% of 1,000 single-language sentences of other languages. Frisian-Dutch stays below 94\% because the two languages are very close and Frisian has little training text, and code-mix detection stays below 94\%, mainly for sentences with only a few foreign words.
+
+\subsection{Hinglish}
+\begin{table}[H]\centering\small\caption{Hinglish-TOP test (3,000 human-written messages; settings tuned on validation data only).}
+\begin{tabular}{p{0.414\linewidth}p{0.092\linewidth}p{0.125\linewidth}p{0.171\linewidth}p{0.118\linewidth}}\toprule
+\textbf{Message type} & \textbf{Messages} & \textbf{Called Hinglish} & \textbf{Called romanised Hindi} & \textbf{Called English} \\ \midrule
+Real Hinglish queries (human-written) & 1500 & 91.93\% & 6.80\% & 1.27\% \\
+Their English originals & 1500 & 0.40\% & 0.00\% & 99.60\% \\
+Romanised Hindi (Hindi test sentences, auto-transliterated) & 300 & 5.67\% & 94.33\% & 0.00\% \\
+\bottomrule\end{tabular}\end{table}
+Hinglish is separated from English with 99.17\% accuracy, English originals are kept as English 99.60\% of the time and auto-transliterated Hindi is kept as Hindi 94.33\% of the time. Only 91.93\% of the Hinglish queries are flagged specifically as code-mixed, and a plain language identifier cannot make this distinction at all because Latin-script Hinglish resembles other languages. The queries are task-oriented, so the result does not automatically transfer to open-ended chat.
+
+\subsection{Language conversion}
+\begin{table}[H]\centering\small\caption{Offline translation memory.}
+\begin{tabular}{p{0.456\linewidth}p{0.120\linewidth}p{0.344\linewidth}}\toprule
+\textbf{Query} & \textbf{Result} & \textbf{Note} \\ \midrule
+Stored phrase, typed exactly & 99.96\% & 2,550 queries, 102 languages \\
+Stored phrase, typed like a chat message & 99.84\% & case, punctuation, typos, emoji \\
+Unseen sentences, similarity $\geq$ 0.80: exact match & 0.81\% & 4.69\% of unseen sentences answered \\
+Unseen sentences, all: exact match & 0.12\% & chrF of answered at 0.80: 59.93\% \\
+Output is in the requested language & 99.63\% & checked with the language identifier \\
+\bottomrule\end{tabular}\end{table}
+A stored phrase is found 99.84\% of the time even with chat-style typing, but this measures lookup, not translation. For sentences the memory has not seen, exact match is only 0.12\%, so the module is a phrase lookup and not a general translator; no offline neural translation model could be downloaded in this environment, and the optional online or offline engines were not measured.
+
+\subsection{Comparison with existing works}
+\begin{table}[H]\centering\small\caption{Comparison of the proposed method with existing works.}
+\begin{tabular}{p{0.100\linewidth}p{0.268\linewidth}p{0.223\linewidth}p{0.251\linewidth}p{0.078\linewidth}}\toprule
+\textbf{Ref. No.} & \textbf{Method} & \textbf{Data / languages} & \textbf{Result} & \textbf{Same data} \\ \midrule
+~\cite{gothe} & Language detection engine for mobile texting & not restated & 94.5\% / 98\% accuracy (as reported) & No \\
+~\cite{wyawhare} & Embedding visualisation and deep learning & 17 languages & 99.8\% accuracy (as reported) & No \\
+~\cite{selamat} & Word-length algorithm & 15 languages & 99\% precision on most tests (as reported) & No \\
+~\cite{carter} & Microblog language identification & 5 languages & +5\% over baseline (as reported) & No \\
+~\cite{langid} & langid.py & 70 of our languages, same sentences & 87.48\% (proposed: 97.95\%) & Yes \\
+~\cite{langdetect} & langdetect & 49 of our languages, same sentences & 91.61\% (proposed: 97.87\%) & Yes \\
+~\cite{lingua} & Lingua & 60 of our languages, same sentences & 91.81\% (proposed: 97.99\%) & Yes \\
+~\cite{fasttext} & FastText (trained here) & 106 labels, same split & 95.97\% & Yes \\
+~\cite{vaswani} & Transformer from scratch (trained here) & 106 labels, same split & 83.79\% & Yes \\
+This work & Linear SVM with confidence gate & 106 labels, 12,545 test sentences & 97.60\% & Yes \\
+This work & Same model, 15 widely used languages & 3,463 test sentences of 15 languages & 99.25\% & Subset \\
+\bottomrule\end{tabular}\end{table}
+On identical sentences the proposed model is more accurate than langid.py, langdetect and Lingua, than FastText and than the from-scratch Transformer, and it covers 106 labels against 5 to 17 languages in the published studies. The published results use different datasets and are shown for context only; they cannot be ranked against ours. On the 15 widely used languages, which is the scope of those studies, the proposed model reaches 99.25\%.
+
+\subsection{Summary of the discussion}
+The proposed linear model identifies 106 language labels with 97.60\% accuracy and is more accurate than FastText, the from-scratch Transformer and three ready-made detectors on the same sentences. Its confidence gate makes answered texts right 99.13\% of the time, and it separates the four Devanagari-script languages and real Hinglish from English with F1 or accuracy above 94\%. Of 38 scored measures, 29 reach 94\%; the 9 that do not are accuracy for texts of ten characters or fewer when every text must be answered (93.24\%), Frisian-Dutch word tagging (92.77\%), code-mixed sentence detection (F1 81.66\%, accuracy 79.22\%), Frisian-Dutch word tagging when the language pair is not given (86.25\%), the share of Hinglish queries flagged as code-mixed (91.93\%), the small author-written set of daily Hinglish messages (85.00\%) and the exact-match precision and overall exact match of translation on unseen sentences (0.81\% and 0.12\%). These are the limits of the present system: the evidence in very short texts, the small amount of real code-mixed data, and the lack of an offline neural translator.
+
+\section{Conclusion}
+This paper presented LinguaScope Pro, an offline system for language identification, code-switch analysis and language conversion. Trained on 125,391 sentences in 106 labels, a compact linear SVM reaches 97.60\% accuracy and 96.77\% macro-F1, outperforms FastText and a Transformer trained from scratch on the same data, and, with a validated confidence gate, answers correctly 99.13\% of the texts it answers. The system covers Bhojpuri, Maithili and Magahi and was tested on real code-switched text and real Hinglish.
+
+The limitations of the work are the following. Test sentences come from the same collections as the training sentences, so accuracy on very different text may be lower. Real code-switched data exist only for Turkish-German, Frisian-Dutch, Telugu-English and Hinglish queries, and the supervised detector was trained on one of them. Hinglish-TOP covers task-oriented queries, and open-ended Hinglish chat was checked only on a small author-written set. The regional corpora are Devanagari news and literature licensed for non-commercial use. A pretrained Transformer could not be downloaded here, the from-scratch Transformer is small, and offline translation is a lookup of stored sentences. An attempt to improve very short texts by training on sentence fragments did not help (93.24\% before and 93.24\% after, with overall accuracy falling from 97.60\% to 97.21\%) and was not adopted. Adding up to 40,000 machine-generated Hinglish-TOP queries to the Hinglish tagger raised validation balanced accuracy only from 96.17\% to 96.75\% and lowered accuracy on the author-written messages from 85.00\% to 83.80\%, so it was not adopted either. Averaging the SVM and FastText probabilities, with the weight chosen on validation data, changed validation accuracy only from 97.51\% to 97.52\% and was not adopted. A trained Hinglish sentence classifier raised the share of Hinglish queries flagged as code-mixed from 91.93\% to 96.73\% but lowered the share of romanised Hindi kept as Hindi from 94.33\% to 84.00\%, and training the code-mix detector on both real language pairs raised its pooled F1 only from 81.96\% to 82.75\%; neither was adopted.
+
+The future work listed for the first prototype has been completed in this version: a larger and more balanced dataset, the regional languages Bhojpuri, Maithili and Magahi, a real Hindi-English test set, a comparison with a linear SVM, FastText and a Transformer, and measurements of inference speed and model size. The next steps are to measure neural translation engines with BLEU or chrF, to run a pretrained multilingual Transformer where it can be downloaded, to collect real code-mixed corpora for further Indian language pairs and to add a stronger language-pair-independent word tagger.
+
+\section*{Declarations}
+Data availability: all corpora are public and are rebuilt by the project scripts (download\_sources.py, get\_data.py); their licences are stored with the data. The Bhojpuri, Magahi, Maithili and Hindi treebank data are licensed for non-commercial use.
+
+Author contributions, funding and conflict of interest: [to be completed by the author].
+
+\begin{thebibliography}{99}\small
+\bibitem{jauhiainen} T. Jauhiainen, M. Lui, M. Zampieri, T. Baldwin and K. Linden, ``Automatic Language Identification in Texts: A Survey,'' J. Artificial Intelligence Research, vol. 65, 2019.
+\bibitem{fasttext} A. Joulin, E. Grave, P. Bojanowski and T. Mikolov, ``Bag of Tricks for Efficient Text Classification,'' in Proc. EACL, 2017.
+\bibitem{vaswani} A. Vaswani et al., ``Attention Is All You Need,'' in Advances in Neural Information Processing Systems, 2017.
+\bibitem{cst5} A. Agarwal et al., ``CST5: Data Augmentation for Code-Switched Semantic Parsing,'' arXiv:2211.07514, 2022 (Hinglish-TOP dataset).
+\bibitem{langid} M. Lui and T. Baldwin, ``langid.py: An Off-the-shelf Language Identification Tool,'' in Proc. ACL System Demonstrations, 2012.
+\bibitem{langdetect} N. Shuyo, ``Language Detection Library for Java,'' 2010 (langdetect).
+\bibitem{lingua} P. Stahl, ``Lingua: natural language detection library,'' open-source software, https://github.com/pemistahl/lingua-py.
+\bibitem{xlmr} A. Conneau et al., ``Unsupervised Cross-lingual Representation Learning at Scale,'' in Proc. ACL, 2020.
+\bibitem{gothe} S. V. Gothe et al., ``Language Detection Engine for Multilingual Texting on Mobile Devices,'' in Proc. IEEE ICSC, 2020, doi:10.1109/ICSC.2020.00057.
+\bibitem{wyawhare} A. Wyawhare et al., ``Improved Multilingual Text Identification using Embedding Visualization and Deep Learning Techniques,'' in Proc. IEEE RAEEUCCI, 2024, doi:10.1109/RAEEUCCI61380.2024.10547785.
+\bibitem{selamat} A. Selamat and N. Akosu, ``Word-length algorithm for language identification of under-resourced languages,'' J. King Saud Univ. Comput. Inf. Sci., 2016.
+\bibitem{carter} S. Carter, W. Weerkamp and M. Tsagkias, ``Microblog language identification: overcoming the limitations of short, unedited and idiomatic text,'' Language Resources and Evaluation, 2013.
+\bibitem{sagt} C. Cetinoglu, ``A Turkish-German Code-Switching Corpus,'' in Proc. LREC, 2016.
+\bibitem{ud} J. Nivre et al., ``Universal Dependencies v2: An Evergrowing Multilingual Treebank Collection,'' in Proc. LREC, 2020.
+\bibitem{topv2} X. Chen et al., ``Low-Resource Domain Adaptation for Compositional Task-Oriented Semantic Parsing,'' in Proc. EMNLP, 2020.
+\bibitem{gluecos} S. Khanuja et al., ``GLUECoS: An Evaluation Benchmark for Code-Switched NLP,'' in Proc. ACL, 2020.
+\bibitem{tatoeba} M. Artetxe and H. Schwenk, ``Massively Multilingual Sentence Embeddings for Zero-Shot Cross-Lingual Transfer and Beyond,'' Trans. Assoc. Computational Linguistics, vol. 7, 2019 (Tatoeba test sets distributed with the LASER toolkit).
+\bibitem{europarl} P. Koehn, ``Europarl: A Parallel Corpus for Statistical Machine Translation,'' in Proc. MT Summit, 2005.
+\bibitem{nltk} S. Bird, E. Klein and E. Loper, Natural Language Processing with Python. O'Reilly, 2009.
+\bibitem{iitbhu} NLP Research Lab (NLPRL), IIT (BHU) Varanasi, ``Bhojpuri, Magahi and Maithili Linguistic Resources'' (Project Varanasi), CC BY-NC-SA 4.0.
+\bibitem{hashing} K. Weinberger, A. Dasgupta, J. Langford, A. Smola and J. Attenberg, ``Feature Hashing for Large Scale Multitask Learning,'' in Proc. ICML, 2009.
+\bibitem{svm} C. Cortes and V. Vapnik, ``Support-vector networks,'' Machine Learning, vol. 20, 1995.
+\bibitem{calibration} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger, ``On Calibration of Modern Neural Networks,'' in Proc. ICML, 2017.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' J. Machine Learning Research, vol. 12, 2011.
+\bibitem{tensorflow} M. Abadi et al., ``TensorFlow: A system for large-scale machine learning,'' in Proc. OSDI, 2016.
+\bibitem{chrf} M. Popovic, ``chrF: character n-gram F-score for automatic MT evaluation,'' in Proc. Workshop on Statistical Machine Translation, 2015.
+\end{thebibliography}\end{document}
